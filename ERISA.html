@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erisa Sleep Planner</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #fce4ec;
+      font-family: 'Segoe UI', sans-serif;
+      color: #c2185b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      margin: 12px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #f8bbd0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: white;
+      box-sizing: border-box;
+    }
+    input:focus {
+      outline: none;
+      border-color: #f06292;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #f06292;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 20px 0;
+      cursor: pointer;
+    }
+    button:active {
+      background: #c2185b;
+    }
+    .result {
+      background: #f8bbd0;
+      background: rgba(248, 187, 208, 0.5);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 18px;
+    }
+    .suggestion {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #ad1457;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌙 Erisa Sleep Planner</h1>
+    <p class="subtitle">Halo, Erisa Raya Zahrani! ✨<br>Yuk, atur jam tidurmu~</p>
+
+    <div class="input-group">
+      <label for="bedtime">Jam Tidur (HH:mm)</label>
+      <input type="text" id="bedtime" placeholder="Contoh: 22:00">
+    </div>
+
+    <div class="input-group">
+      <label for="waketime">Jam Bangun (HH:mm)</label>
+      <input type="text" id="waketime" placeholder="Contoh: 06:00">
+    </div>
+
+    <button onclick="hitung()">Hitung Durasi Tidur 💤</button>
+
+    <div id="result" style="display: none;" class="result">
+      <div id="durasi"></div>
+      <div id="saran" class="suggestion"></div>
+    </div>
+
+    <div class="footer">
+      Dibuat dengan 💖 untuk Erisa Raya Zahrani
+    </div>
+  </div>
+
+  <script>
+    function hitung() {
+      const bed = document.getElementById('bedtime').value.trim();
+      const wake = document.getElementById('waketime').value.trim();
+
+      if (!bed || !wake) {
+        alert("⚠️ Mohon isi jam tidur & bangun (format: HH:mm)");
+        return;
+      }
+
+      try {
+        let [h1, m1] = bed.split(':').map(Number);
+        let [h2, m2] = wake.split(':').map(Number);
+
+        if (isNaN(h1) || isNaN(m1) || isNaN(h2) || isNaN(m2)) {
+          throw new Error();
+        }
+
+        let bedMin = h1 * 60 + m1;
+        let wakeMin = h2 * 60 + m2;
+
+        if (wakeMin < bedMin) wakeMin += 24 * 60;
+
+        let durasi = wakeMin - bedMin;
+        let jam = Math.floor(durasi / 60);
+        let menit = durasi % 60;
+
+        let teks = `${jam} jam ${menit} menit`;
+        document.getElementById('durasi').innerText = `💡 Durasi Tidurmu: ${teks}`;
+        
+        let saran = jam < 7 
+          ? "😴 Yuk, tambah 1-2 jam lagi!" 
+          : "✨ Tidurmu sudah cukup! Selamat pagi, Erisa~";
+        document.getElementById('saran').innerText = saran;
+
+        document.getElementById('result').style.display = 'block';
+      } catch (e) {
+        alert("❌ Format jam tidak valid. Contoh benar: 22:30");
+      }
+    }
+
+    // Biar bisa tekan Enter
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') hitung();
+    });
+  </script>
+</body>
+</html>
